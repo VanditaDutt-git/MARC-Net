@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MARC-Net: Masked Anticipatory Reconstruction with Contrastive Learning for Accident Anticipation</title>
+  <meta name="description" content="MARC-Net (WACV 2027): a causally-masked encoder with supervised contrastive learning for early traffic accident anticipation from dashcam video.">
+  <meta property="og:title" content="MARC-Net">
+  <meta property="og:description" content="Masked Anticipatory Reconstruction with Contrastive Learning for Accident Anticipation (WACV 2027)">
+  <meta property="og:image" content="static/images/qualitative_dad.jpg">
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+</head>
+<body>
+
+<!-- ============================================================
+  EDITING GUIDE
+  Everything lives in this one file. Search for the markers:
+    [TITLE] [AUTHORS] [LINKS] [ABSTRACT] [VIDEO] [METHOD]
+    [RESULTS] [QUALITATIVE] [ABLATION] [BIBTEX]
+  Images go in static/images/, videos in static/videos/.
+  Commit + push to main; GitHub Pages redeploys in ~1 minute.
+============================================================ -->
+
+<!-- [TITLE] [AUTHORS] [LINKS] -->
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">MARC-Net: Masked Anticipatory Reconstruction with Contrastive Learning for Accident Anticipation</h1>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><a href="#">Vandita Dutt</a>,</span>
+            <span class="author-block"><a href="#">Sachin Kumar Bairwa</a>,</span>
+            <span class="author-block"><a href="#">Dinesh Singh</a></span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Indian Institute of Technology Mandi, India</span>
+          </div>
+          <div class="is-size-5 publication-venue"><strong>WACV 2027</strong></div>
+
+          <div class="publication-links">
+            <!-- Replace "#" with the real URL and delete class "is-static" + "disabled" note when available -->
+            <span class="link-block">
+              <a href="#" class="external-link button is-normal is-rounded is-dark is-static">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#" class="external-link button is-normal is-rounded is-dark is-static">
+                <span class="icon"><i class="ai fas fa-book"></i></span><span>arXiv</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="#supplementary" class="external-link button is-normal is-rounded is-dark is-static">
+                <span class="icon"><i class="fas fa-file-alt"></i></span><span>Supplementary</span>
+              </a>
+            </span>
+            <span class="link-block">
+              <a href="https://github.com/VanditaDutt-git/MARC-Net" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code</span>
+              </a>
+            </span>
+          </div>
+          <p class="is-size-7 has-text-grey mt-3">Paper, arXiv and supplementary links will be added soon.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [VIDEO] teaser. Drop a file at static/videos/teaser.mp4 and uncomment. -->
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <!--
+      <video id="teaser" autoplay muted loop playsinline height="100%">
+        <source src="static/videos/teaser.mp4" type="video/mp4">
+      </video>
+      -->
+      <img src="static/images/qualitative_dad.jpg" alt="MARC-Net predicted accident probability over time on DAD clips">
+      <h2 class="subtitle has-text-centered">
+        MARC-Net's accident probability crosses the decision threshold 3.7&ndash;4.0 s before the collision on these DAD clips.
+      </h2>
+    </div>
+  </div>
+</section>
+
+<!-- [ABSTRACT] -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Anticipating traffic accidents is the task of predicting from dashcam video that a collision is about to happen, before it is visually obvious.
+            Previous work has mainly centred on enhancing the representation of each frame or the model's confidence at a particular time step; whether accident and
+            non-accident clips are separable in feature space while the event is still in progress remains largely unexplored.
+          </p>
+          <p>
+            We propose <strong>MARC-Net</strong>, which trains the representation so that it supports a clear separation between the two classes as early as possible,
+            via three jointly-trained modules: (1) a causally-masked encoder that reconstructs masked future frame embeddings from only the past context to recover subtle
+            pre-accident motion cues; (2) a supervised contrastive objective that structures these cues into a representation where accident and non-accident clips are
+            discriminable before the event becomes visible; and (3) a per-frame exponential anticipation loss that calibrates when the representation should yield a
+            positive decision. We evaluate MARC-Net on the DAD and CCD benchmarks, obtaining state-of-the-art performance among both vision-only and vision-language methods.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- [METHOD] -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="content has-text-justified">
+      <p>
+        MARC-Net reads <em>one</em> causal representation in three ways. A frozen CLIP ViT-B/16 backbone and Selective Token Merging give one compact descriptor per frame;
+        a causal masked encoder&ndash;decoder processes the sequence, and three heads share it:
+      </p>
+      <ul>
+        <li><strong>Masked future reconstruction (L<sub>MFR</sub>)</strong> &mdash; recovers masked future embeddings from past context only, against an EMA target projection.</li>
+        <li><strong>Supervised contrastive separation (L<sub>SCL</sub>)</strong> &mdash; pools the observation window only, pulling same-class clips together and pushing accident / non-accident clips apart.</li>
+        <li><strong>Exponential anticipation (L<sub>ANT</sub>)</strong> &mdash; a time-weighted per-frame loss that calibrates when the model should commit.</li>
+      </ul>
+      <!-- Add the architecture figure: save it as static/images/architecture.png and uncomment -->
+      <!-- <img src="static/images/architecture.png" alt="MARC-Net architecture"> -->
+    </div>
+  </div>
+</section>
+
+<!-- [RESULTS] -->
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Results</h2>
+    <p class="content has-text-justified">
+      Comparison with the strongest prior methods on DAD and CCD (AP in %, mTTA in seconds; higher is better). Full table with all 18 baselines is in the paper.
+    </p>
+    <div class="table-container">
+      <table class="table is-hoverable is-fullwidth has-text-centered results-table">
+        <thead>
+          <tr><th rowspan="2">Method</th><th colspan="2">DAD</th><th colspan="2">CCD</th></tr>
+          <tr><th>AP</th><th>mTTA</th><th>AP</th><th>mTTA</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>UString (ACM MM'20)</td><td>53.70</td><td>3.53</td><td>99.50</td><td>3.74</td></tr>
+          <tr><td>CRASH (ACM MM'24)</td><td>65.30</td><td>3.05</td><td>99.60</td><td>4.91</td></tr>
+          <tr><td>THAT-NET (IS'23)</td><td>77.80</td><td>4.14</td><td>99.50</td><td>4.59</td></tr>
+          <tr><td>MLTA (TITS'25) <span class="tag is-light">V+L</span></td><td>81.60</td><td>4.31</td><td>99.70</td><td>4.06</td></tr>
+          <tr><td>Dual-Branch (CTR'25) <span class="tag is-light">V+L</span></td><td>87.70</td><td>4.47</td><td>99.70</td><td>3.70</td></tr>
+          <tr><td>LATTE (IF'25) <span class="tag is-light">V+L</span></td><td>89.74</td><td>4.49</td><td>98.77</td><td>4.53</td></tr>
+          <tr class="ours"><td><strong>MARC-Net (Ours)</strong></td><td><strong>91.18</strong></td><td><strong>4.93</strong></td><td>99.23</td><td><strong>4.99</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- [ABLATION] -->
+    <h3 class="title is-4 has-text-centered">Every loss matters</h3>
+    <div class="table-container">
+      <table class="table is-hoverable is-narrow has-text-centered results-table" style="margin:0 auto">
+        <thead>
+          <tr><th rowspan="2">Variant</th><th colspan="2">DAD</th><th colspan="2">CCD</th></tr>
+          <tr><th>AP</th><th>mTTA</th><th>AP</th><th>mTTA</th></tr>
+        </thead>
+        <tbody>
+          <tr class="ours"><td><strong>MARC-Net (full)</strong></td><td>91.18</td><td>4.930</td><td>99.23</td><td>4.985</td></tr>
+          <tr><td>&minus; L<sub>SCL</sub></td><td>88.03</td><td>2.581</td><td>99.72</td><td>3.743</td></tr>
+          <tr><td>&minus; L<sub>MFR</sub></td><td>86.97</td><td>2.586</td><td>99.37</td><td>3.732</td></tr>
+          <tr><td>&minus; L<sub>ANT</sub></td><td>69.30</td><td>1.28</td><td>72.97</td><td>2.148</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- [QUALITATIVE] -->
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Qualitative Analysis</h2>
+    <div class="content has-text-justified">
+      <p>
+        Confidence rises well before any vehicle, pedestrian or motorcyclist is doing anything a human glancing at the footage would flag as dangerous.
+        Time-to-Accident is the gap between the first threshold crossing (p<sub>t</sub> = 0.5, red marker) and the labelled collision.
+      </p>
+    </div>
+    <figure class="has-text-centered">
+      <img src="static/images/qualitative_dad.jpg" alt="Qualitative results on DAD">
+      <figcaption class="is-size-6 has-text-grey">Anticipation behaviour on three DAD accident clips (20 fps).</figcaption>
+    </figure>
+    <br>
+    <div class="columns">
+      <div class="column has-text-centered">
+        <img src="static/images/perf_curves.jpg" alt="MARC-Net performance curves">
+        <p class="is-size-6 has-text-grey">MARC-Net performance curves.</p>
+      </div>
+      <div class="column has-text-centered">
+        <img src="static/images/ablation_curves.jpg" alt="Ablation performance curves">
+        <p class="is-size-6 has-text-grey">Ablation curves.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- supplementary anchor -->
+<section class="section" id="supplementary">
+  <div class="container is-max-desktop has-text-centered">
+    <h2 class="title is-3">Supplementary Material</h2>
+    <p>Additional qualitative analysis, ablations and experiments will be linked here.</p>
+  </div>
+</section>
+
+<!-- [BIBTEX] -->
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{dutt2027marcnet,
+  title     = {{MARC-Net}: Masked Anticipatory Reconstruction with Contrastive Learning for Accident Anticipation},
+  author    = {Dutt, Vandita and Bairwa, Sachin Kumar and Singh, Dinesh},
+  booktitle = {IEEE/CVF Winter Conference on Applications of Computer Vision (WACV)},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <p>
+        This page's layout is adapted from the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> project page,
+        licensed under <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.
+      </p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
