@@ -10,7 +10,7 @@ Project page: https://vanditadutt-git.github.io/MARC-Net/
 The site is a static page served by GitHub Pages from the `main` branch root.
 
 - `index.html` — all content. Marker comments (`[TITLE]`, `[AUTHORS]`, `[LINKS]`, `[ABSTRACT]`, `[VIDEO]`, `[METHOD]`, `[RESULTS]`, `[QUALITATIVE]`, `[ABLATION]`, `[BIBTEX]`) show where to edit.
-- `static/images/` — figures. `static/videos/` — videos (e.g. `teaser.mp4`).
+- `static/images/` — figures (`architecture.png` was rendered from `marc_net/architecture.pdf`). `static/videos/` — videos (e.g. `teaser.mp4`).
 - `static/css/index.css` — styling.
 - To enable a link button (Paper / arXiv / Supplementary), set its `href` and remove the `is-static` class.
 

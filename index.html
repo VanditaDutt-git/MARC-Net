@@ -130,8 +130,10 @@
         <li><strong>Supervised contrastive separation (L<sub>SCL</sub>)</strong> &mdash; pools the observation window only, pulling same-class clips together and pushing accident / non-accident clips apart.</li>
         <li><strong>Exponential anticipation (L<sub>ANT</sub>)</strong> &mdash; a time-weighted per-frame loss that calibrates when the model should commit.</li>
       </ul>
-      <!-- Add the architecture figure: save it as static/images/architecture.png and uncomment -->
-      <!-- <img src="static/images/architecture.png" alt="MARC-Net architecture"> -->
+      <figure class="has-text-centered">
+        <img src="static/images/architecture.png" alt="MARC-Net architecture">
+        <figcaption class="is-size-6 has-text-grey">(a) Full pipeline. (b) The trainable causal core and its three heads.</figcaption>
+      </figure>
     </div>
   </div>
 </section>
